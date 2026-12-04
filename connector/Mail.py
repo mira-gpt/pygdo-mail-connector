@@ -59,6 +59,7 @@ class Mail(Connector):
 
     async def _incoming_mail(self, path, parsed):
         from gdo.mail_connector.module_mail_connector import module_mail_connector
+        self.message_flow('in', 'direct', 'received', event='mail', layer='adapter')
         module = module_mail_connector.instance()
         if module.get_config_value('mail_connector_mira_inbox'):
             from gdo.mira.util import send_to_mira
