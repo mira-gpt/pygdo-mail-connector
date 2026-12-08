@@ -49,7 +49,7 @@ class module_mail_connector(GDO_Module):
             GDT_Bool('mail_connector_mira_inbox').not_null().initial('1'),
         ]
 
-    def gdo_init(self):
+    def gdo_init_gdts(self):
         Connector.register(Mail, True)
 
     def gdo_subscribe_events(self):

@@ -49,7 +49,7 @@ class MailConnectorTest(unittest.IsolatedAsyncioTestCase):
 
     def test_registers_mail_as_text_connector(self):
         with patch.object(Connector, 'register') as register:
-            module_mail_connector().gdo_init()
+            module_mail_connector().gdo_init_gdts()
         register.assert_called_once_with(Mail, True)
         self.assertEqual(Mode.render_mail, Mail().get_render_mode())
 
